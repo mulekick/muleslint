@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import muleslint from "@mulekick/eslint-config-muleslint";
 import {defineConfig} from 'eslint/config';
 

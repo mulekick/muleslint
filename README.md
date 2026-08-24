@@ -16,12 +16,11 @@ I use the ESLint extension on Visual Studio code in my day-to day coding activit
 - Node.js v24.16.0 LTS on Debian.
 - VSCode targeting Debian through SSH.
 - VSCode ESLint extension enabled.
-- ESLint v9.39.4 installed as a project dev dependency.
+- ESLint v10.8.1 installed as a project dev dependency.
 - `@mulekick/eslint-config-muleslint` installed as a project dev dependency.
 - A minimal `eslint.config.js` file included in the project's root folder :
 
 ```js
-/* eslint-disable import/no-unresolved */
 import muleslint from "@mulekick/eslint-config-muleslint";
 import {defineConfig} from 'eslint/config';
 
@@ -38,15 +37,15 @@ export default defineConfig(...muleslint, {
 - This configuration uses the new eslint [flat config format](https://eslint.org/docs/latest/use/configure/configuration-files).
 - It extends the following configurations :
 
-| configuration                          | description                                                                                                                                                               |
-| ---------------------------------------| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `eslint.configs.recommended`           | core [eslint](https://eslint.org/) recommended configuration                                                                                                              |
-| `stylistic.configs.recommended`        | recommended configuration for [stylistic-related](https://eslint.style/guide/why) eslint rules                                                                            |
-| `typescript.configs.strictTypeChecked` | [typescript-eslint](https://typescript-eslint.io) strict configuration with [type-checked linting](https://typescript-eslint.io/getting-started/typed-linting) enabled 🤖 |
-| `import.flatConfigs.recommended`       | recommended configuration from the eslint [import plugin](https://github.com/import-js/eslint-plugin-import)                                                              |
-| `n.configs['flat/recommended']`        | recommended configuration from the eslint [node plugin](https://github.com/eslint-community/eslint-plugin-n)                                                              |
-| `react.configs.flat.recommended`       | recommended configuration from the eslint [react plugin](https://www.npmjs.com/package/eslint-plugin-react)                                                               |
-| `security.configs.recommended`         | recommended configuration from the eslint [security plugin](https://github.com/eslint-community/eslint-plugin-security)                                                   |
+| configuration                          | description                                                                                                                                                                  |
+|----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `eslint.configs.recommended`           | core [eslint](https://eslint.org/) recommended configuration                                                                                                                 |
+| `stylistic.configs.recommended`        | recommended configuration for [stylistic-related](https://eslint.style/guide/why) eslint rules                                                                               |
+| `typescript.configs.strictTypeChecked` | strict configuration for eslint [typescript plugin](https://typescript-eslint.io) with [type-checked linting](https://typescript-eslint.io/getting-started/typed-linting) 🤖 |
+| `importX.flatConfigs.recommended`      | recommended configuration for eslint [import plugin](https://github.com/un-ts/eslint-plugin-import-x)                                                                        |
+| `n.configs['flat/recommended']`        | recommended configuration for eslint [node plugin](https://github.com/eslint-community/eslint-plugin-n)                                                                      |
+| `react.configs['strict-typescript']`   | strict configuration for eslint [react plugin](https://eslint-react.xyz/) with typescript support                                                                            |
+| `security.configs.recommended`         | recommended configuration for eslint [security plugin](https://github.com/eslint-community/eslint-plugin-security)                                                           |
 
 - It also uses the [html plugin](https://github.com/BenoitZugmeyer/eslint-plugin-html) to lint JS code in HTML pages `<script>` tags.
 - Quite a few of the `eslint.configs.recommended` and `stylistic.configs.recommended` options are overriden 😁

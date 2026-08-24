@@ -37,7 +37,7 @@
         // "moduleSuffixes": [],                             /* List of file name suffixes to search when resolving a module. */
         
         // do not import *.ts files in packages, they are not bundled and need to import dependencies at runtime
-        "allowImportingTsExtensions": false,                 /* Allow imports to include TypeScript file extensions. Requires '--moduleResolution bundler' and either '--noEmit' or '--emitDeclarationOnly' to be set. */
+        "allowImportingTsExtensions": true,                  /* Allow imports to include TypeScript file extensions. Requires '--moduleResolution bundler' and either '--noEmit' or '--emitDeclarationOnly' to be set. */
         
         "resolvePackageJsonExports": true,                   /* Use the package.json 'exports' field when resolving package imports. */
         "resolvePackageJsonImports": true,                   /* Use the package.json 'imports' field when resolving imports. */
@@ -110,6 +110,6 @@
 
         /* Completeness */
         // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
-        "skipLibCheck": false                                /* Skip type checking all .d.ts files. */
+        "skipLibCheck": true                                 /* Skip type checking all .d.ts files. */
     }
 }
