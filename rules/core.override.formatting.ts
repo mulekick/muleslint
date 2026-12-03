@@ -10,10 +10,13 @@ import type {Config} from "eslint/config";
  * Override layout & formatting related rules.
  */
 export const coreOverrideFormatting: Config[`rules`] = {
-    "@stylistic/array-bracket-newline": [ `warn`, `consistent` ],
+    // !!! 20261203 : disabled (see list-style) !!!
+    // "@stylistic/array-bracket-newline": [ `warn`, `consistent` ],
     // upgrade this to error ...
-    "@stylistic/array-bracket-spacing": [ `error`, `always` ],
-    "@stylistic/array-element-newline": [ `warn`, `consistent` ],
+    // !!! 20261203 : disabled (see list-style) !!!
+    // "@stylistic/array-bracket-spacing": [ `error`, `always` ],
+    // !!! 20261203 : disabled (see list-style) !!!
+    // "@stylistic/array-element-newline": [ `warn`, `consistent` ],
     "@stylistic/arrow-parens": [ `error`, `as-needed` ],
     // arrow functions spacing ...
     "@stylistic/arrow-spacing": [ `error`, {
@@ -39,9 +42,11 @@ export const coreOverrideFormatting: Config[`rules`] = {
     "@stylistic/eol-last": [ `error`, `never` ],
     "@stylistic/function-call-spacing": [ `error`, `never` ],
     // experiment with this ...
-    "@stylistic/function-call-argument-newline": [ `warn`, `consistent` ],
+    // !!! 20261203 : disabled (see list-style) !!!
+    // "@stylistic/function-call-argument-newline": [ `warn`, `consistent` ],
     // no valid reason to ever change that setting ...
-    "@stylistic/function-paren-newline": [ `error`, `multiline` ],
+    // !!! 20261203 : disabled (see list-style) !!!
+    // "@stylistic/function-paren-newline": [ `error`, `multiline` ],
     "@stylistic/generator-star-spacing": [ `error`, {
         before: false,
         after: true
@@ -88,6 +93,30 @@ export const coreOverrideFormatting: Config[`rules`] = {
     "@stylistic/lines-between-class-members": [ `warn`, `always`, {
         exceptAfterSingleLine: true
     } ],
+    // single replacement rule for future deprecation of :
+    // - array-bracket-newline
+    // - array-bracket-spacing
+    // - array-element-newline
+    // - function-call-argument-newline
+    // - function-paren-newline
+    // - object-curly-newline
+    // - object-curly-spacing
+    // - object-property-newline
+    // !!! 20261203 : review and fine tune over time to match previous behavior !!!
+    "@stylistic/list-style": [ `error`, {
+        empty: `ignore`,
+        singleLine: {
+            spacing: `never`,
+            maxItems: 6
+        },
+        overrides: {
+            [`[]`]: {singleLine: {spacing: `always`}},
+            ImportDeclaration: {singleLine: {spacing: `never`}},
+            ObjectExpression: {singleLine: {spacing: `never`}},
+            TSTypeLiteral: {singleLine: {spacing: `never`}},
+            TSTupleType: {singleLine: {spacing: `never`}}
+        }
+    } ],
     // this rule remains as is as there is very few exceptions to it ...
     "@stylistic/max-statements-per-line": [ `error`, {
         max: 2
@@ -126,31 +155,34 @@ export const coreOverrideFormatting: Config[`rules`] = {
     "@stylistic/no-whitespace-before-property": [ `error` ],
     "@stylistic/nonblock-statement-body-position": [ `error`, `below` ],
     // downgrade to 6 to improve code readability ...
-    "@stylistic/object-curly-newline": [ `error`, {
-        ObjectExpression: {
-            multiline: true,
-            minProperties: 6,
-            consistent: true
-        },
-        // except for destructuring patterns ...
-        ObjectPattern: `never`,
-        ImportDeclaration: {
-            multiline: true,
-            minProperties: 6,
-            consistent: true
-        },
-        ExportDeclaration: {
-            multiline: true,
-            minProperties: 6,
-            consistent: true
-        }
-    } ],
+    // !!! 20261203 : disabled (see list-style) !!!
+    // "@stylistic/object-curly-newline": [ `error`, {
+    //     ObjectExpression: {
+    //         multiline: true,
+    //         minProperties: 6,
+    //         consistent: true
+    //     },
+    //     // except for destructuring patterns ...
+    //     ObjectPattern: `never`,
+    //     ImportDeclaration: {
+    //         multiline: true,
+    //         minProperties: 6,
+    //         consistent: true
+    //     },
+    //     ExportDeclaration: {
+    //         multiline: true,
+    //         minProperties: 6,
+    //         consistent: true
+    //     }
+    // } ],
+    // !!! 20261203 : disabled (see list-style) !!!
     // enforce no spacing for object literals ...
-    "@stylistic/object-curly-spacing": [ `error`, `never` ],
+    // "@stylistic/object-curly-spacing": [ `error`, `never` ],
+    // !!! 20261203 : disabled (see list-style) !!!
     // this rule remains as-is as there are very few exceptions to it ...
-    "@stylistic/object-property-newline": [ `error`, {
-        allowAllPropertiesOnSameLine: true
-    } ],
+    // "@stylistic/object-property-newline": [ `error`, {
+    //     allowAllPropertiesOnSameLine: true
+    // } ],
     // force the use of end-of-line operators for multi-lines expressions ...
     "@stylistic/operator-linebreak": [ `error`, `after` ],
     // keeping this disabled on the side to (maybe) fine tune later, but enabling it really removes some flexibility ...
@@ -158,7 +190,19 @@ export const coreOverrideFormatting: Config[`rules`] = {
     "@stylistic/padding-line-between-statements": [ `off`, {
         blankLine: `always`,
         prev: `*`,
-        next: [ `if`, `for`, `class`, `const`, `do`, `let`, `return`, `switch`, `try`, `var`, `while` ]
+        next: [
+            `if`,
+            `for`,
+            `class`,
+            `const`,
+            `do`,
+            `let`,
+            `return`,
+            `switch`,
+            `try`,
+            `var`,
+            `while`
+        ]
     } ],
     // this rule is one of the most important one to me and changing it would require serious counter arguments about performance ...
     "@stylistic/quotes": [ `error`, `backtick`, {
@@ -204,15 +248,16 @@ export const coreOverrideFormatting: Config[`rules`] = {
     // make type annotations pattern consistent with the key-spacing rule ...
     // see https://github.com/eslint-stylistic/eslint-stylistic/pull/1037
     // deprecated arrow override is still supported, maybe create an issue to ask for official reinstatement ?
+    // !!! 20261203 : ESlint 10.16 now errors, experiment disabling overrides, reassess later !!!
     "@stylistic/type-annotation-spacing": [ `error`, {
         before: false,
-        after: true,
-        overrides: {
-            arrow: {
-                before: true,
-                after: true
-            }
-        }
+        after: true
+        // overrides: {
+        //     arrow: {
+        //         before: true,
+        //         after: true
+        //     }
+        // }
     } ],
     // !!! not included in stylistic (broken) !!!
     "unicode-bom": [ `error`, `never` ],

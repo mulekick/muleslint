@@ -4,15 +4,15 @@
     "description": "sample project to test config against",
     "type": "module",
     "devDependencies": {
-        "@mulekick/eslint-config-muleslint": "..",        
+        "@mulekick/eslint-config-muleslint": "..",
         "@types/node": "^25.9.3",
-        "@types/react": "^19.2.18",
-        "@types/react-dom": "^19.2.4",
-        "eslint": "^10.8.1",
-        "globals": "^17.11.0",
-        "react": "^19.2.8",
-        "react-dom": "^19.2.8",
-        "typescript": ">=6.0.3"
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "eslint": "^10.16.0",
+        "globals": "^17.15.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "typescript": "^6.0.3"
     },
     "engines": {
         "node": ">=v24.16.0",
