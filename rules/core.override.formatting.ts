@@ -111,8 +111,11 @@ export const coreOverrideFormatting: Config[`rules`] = {
         },
         overrides: {
             [`[]`]: {singleLine: {spacing: `always`}},
+            CallExpression: {singleLine: {maxItems: 9}},
+            ExportNamedDeclaration: {singleLine: {spacing: `never`}},
             ImportDeclaration: {singleLine: {spacing: `never`}},
             ObjectExpression: {singleLine: {spacing: `never`}},
+            ObjectPattern: {singleLine: {spacing: `never`}},
             TSTypeLiteral: {singleLine: {spacing: `never`}},
             TSTupleType: {singleLine: {spacing: `never`}}
         }
