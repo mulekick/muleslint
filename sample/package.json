@@ -12,7 +12,7 @@
         "globals": "^17.15.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "typescript": "^6.0.3"
+        "typescript": "^6.0.2"
     },
     "engines": {
         "node": ">=v24.16.0",
