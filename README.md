@@ -29,7 +29,7 @@ export default defineConfig(
     globalIgnores([ `**/node_modules/**`, `**/dist/**`, `**/build/**` ]),
     // apply shareable config
     ...muleslint,
-    // lint config files and / or source js files with types (typescript-eslint)
+    // lint config files with types (typescript-eslint)
     {
         languageOptions: {
             parserOptions: {
@@ -43,7 +43,7 @@ export default defineConfig(
 );
 ```
 
-_Note : typescript-eslint's [**project service**](https://typescript-eslint.io/packages/parser#projectservice) setup above is required to configure rules that require type information._
+_Note : typescript-eslint's [**project service**](https://typescript-eslint.io/packages/parser#projectservice) setup is required to configure rules requiring type information._
 
 ## Use it in your own project
 - Install with `npx install-peerdeps --dev @mulekick/eslint-config-muleslint`.

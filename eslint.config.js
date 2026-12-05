@@ -2,11 +2,11 @@ import muleslint from "@mulekick/eslint-config-muleslint";
 import {defineConfig, globalIgnores} from "eslint/config";
 
 export default defineConfig(
-    // ignore node_modules and build directories
-    globalIgnores([ `**/node_modules/**`, `**/dist/**`, `**/build/**` ]),
+    // ignore node_modules and build directories, ignore files from sample project
+    globalIgnores([ `**/node_modules/**`, `**/dist/**`, `**/build/**`, `**/sample/**` ]),
     // apply shareable config
     ...muleslint,
-    // lint config files and / or source js files with types (typescript-eslint)
+    // lint config files with types (typescript-eslint)
     {
         languageOptions: {
             parserOptions: {
@@ -15,8 +15,6 @@ export default defineConfig(
                 },
                 tsconfigRootDir: import.meta.dirname
             }
-        },
-        // ignore files from sample project
-        ignores: [ `**/sample/**` ]
+        }
     }
 );

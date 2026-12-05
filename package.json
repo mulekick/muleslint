@@ -1,13 +1,13 @@
 {
     "name": "@mulekick/eslint-config-muleslint",
-    "version": "3.1.4",
+    "version": "3.2.0",
     "description": "Mulekicks's base JS / TS / React / Node ESLint config, following my personal standards 😁",
     "type": "module",
     "scripts": {
         "list": "npx tsc --listFilesOnly | sort",
         "typecheck": "npx tsc --noEmit && echo 'type checking was successful'",
         "lint": "npx eslint .",
-        "test": "cd sample && npm i && test $(npx eslint script.ts --quiet --format ../formatter.js) -eq 18 && rm -rf node_modules package-lock.json && exit 0 || rm -rf node_modules package-lock.json && exit 1",
+        "test": "cd sample && npm i && test $(npx eslint . --quiet --format ../formatter.js) -eq 29 && rm -rf node_modules package-lock.json && exit 0 || rm -rf node_modules package-lock.json && exit 1",
         "types:build": "npx tsc",
         "build": "npx rolldown --config rolldown.config.js",
         "prepublishOnly": "npm run types:build && npm run build",

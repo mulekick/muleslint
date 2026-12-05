@@ -7,7 +7,7 @@ export default defineConfig(
     globalIgnores([ `**/node_modules/**`, `**/dist/**`, `**/build/**` ]),
     // apply shareable config
     ...muleslint,
-    // lint config files and / or source js files with types (typescript-eslint)
+    // lint config files with types (typescript-eslint)
     {
         languageOptions: {
             parserOptions: {

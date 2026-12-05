@@ -1,10 +1,10 @@
 {
-    "include": [ "**/*.ts", "**/*.tsx" ],
+    "include": [ "src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "src/**/*.jsx" ],
     "compilerOptions": {
         "target": "esnext",                                  /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
         "jsx": "preserve",                                   /* Specify what JSX code is generated. */
         "module": "esnext",                                  /* Specify what module code is generated. */
-        "rootDir": ".",                                      /* Specify the root folder within your source files. */
+        "rootDir": "./src",                                  /* Specify the root folder within your source files. */
         "moduleResolution": "bundler",                       /* Specify how TypeScript looks up a file from a given module specifier. */
         "allowImportingTsExtensions": true,                  /* Allow imports to include TypeScript file extensions. Requires '--moduleResolution bundler' and either '--noEmit' or '--emitDeclarationOnly' to be set. */
         "allowJs": true,                                     /* Allow JavaScript files to be a part of your program. Use the 'checkJS' option to get errors from these files. */

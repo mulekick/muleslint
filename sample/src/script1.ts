@@ -11,8 +11,6 @@ try {
     const a:any = bogus(bs);
 
     let v = "result: ${ a.result }";
-    
-    void v;
 
     throw undefined;
 
