@@ -16,19 +16,35 @@ I use the ESLint extension on Visual Studio code in my day-to day coding activit
 - Node.js v24.16.0 LTS on Debian.
 - VSCode targeting Debian through SSH.
 - VSCode ESLint extension enabled.
-- ESLint v10.8.1 installed as a project dev dependency.
+- ESLint v10.16.0 installed as a project dev dependency.
 - `@mulekick/eslint-config-muleslint` installed as a project dev dependency.
 - A minimal `eslint.config.js` file included in the project's root folder :
 
 ```js
 import muleslint from "@mulekick/eslint-config-muleslint";
-import {defineConfig} from 'eslint/config';
+import {defineConfig, globalIgnores} from "eslint/config";
 
-// .eslintignore doesn't work with flat configs
-export default defineConfig(...muleslint, {
-    ignores: [ `**/node_modules/**`, `**/dist/**`, `**/build/**` ]
-});
+export default defineConfig(
+    // ignore node_modules and build directories
+    globalIgnores([ `**/node_modules/**`, `**/dist/**`, `**/build/**` ]),
+    // apply shareable config
+    ...muleslint,
+    // lint config files and / or source js files with types (typescript-eslint)
+    {
+        languageOptions: {
+            parserOptions: {
+                projectService: {
+                    allowDefaultProject: [ `*.config.js` ]
+                },
+                tsconfigRootDir: import.meta.dirname
+            }
+        }
+    }
+);
 ```
+
+_Note : typescript-eslint's [**project service**](https://typescript-eslint.io/packages/parser#projectservice) setup above is required to configure rules that require type information._
+
 ## Use it in your own project
 - Install with `npx install-peerdeps --dev @mulekick/eslint-config-muleslint`.
 - Be sure to add the above `eslint.config.js` file in your project's root folder. 

@@ -1,5 +1,5 @@
 {
-    "include": [ "**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx" ],
+    "include": [ "**/*.ts", "**/*.tsx" ],
     "compilerOptions": {
         "target": "esnext",                                  /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
         "jsx": "preserve",                                   /* Specify what JSX code is generated. */
